@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Workout History</h2>
+{% if workouts %}
+  <table class="table table-bordered">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Duration (hours)</th>
+        <th>Steps</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for workout in workouts %}
+        <tr>
+          <td>{{ workout.workout_type }}</td>
+          <td>{{ workout.duration or "-" }}</td>
+          <td>{{ workout.steps or "-" }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% else %}
+  <p>No workouts logged yet.</p>
+{% endif %}
+{% endblock %}
